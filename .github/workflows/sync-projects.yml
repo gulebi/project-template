@@ -1,0 +1,60 @@
+name: Sync all projects
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Template branch, tag or commit (blank: default branch)'
+        type: string
+        required: false
+      delivery:
+        description: How to deliver each update
+        type: choice
+        options: [pull-request, plan, commit]
+        default: pull-request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-all-projects-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Derived projects retain the workflow but cannot broadcast template changes.
+    if: github.event.repository.is_template == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Test synchronization before using credentials
+        run: python -m unittest discover -s tooling/template/tests -v
+      - name: Update linked projects
+        env:
+          TEMPLATE_SYNC_TOKEN: ${{ secrets.TEMPLATE_SYNC_TOKEN }}
+          SOURCE_REPOSITORY: ${{ github.repository }}
+          SOURCE_REF: ${{ inputs.ref }}
+          DELIVERY: ${{ inputs.delivery }}
+        run: |
+          python - <<'PY'
+          import os, subprocess, sys
+          command = [sys.executable, 'tooling/template/sync.py', 'all',
+                     '--template', os.environ['SOURCE_REPOSITORY'],
+                     '--delivery', os.environ['DELIVERY']]
+          if os.environ.get('SOURCE_REF'):
+              command.extend(['--ref', os.environ['SOURCE_REF']])
+          raise SystemExit(subprocess.call(command))
+          PY
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: template-sync-report
+          path: build/template-sync/report.json
+          if-no-files-found: ignore
+

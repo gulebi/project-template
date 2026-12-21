@@ -1,0 +1,78 @@
+-- Export structured content using TeX4ht's own DOM and staticsite filter.
+-- This uses the filter without the extension's Jekyll filename/date state.
+local domobj = require "luaxml-domobject"
+local staticsite = require "make4ht-staticsite"
+require "lualibs"
+
+local function read(filename)
+  local file = assert(io.open(filename, "rb"))
+  local text = file:read("*all")
+  file:close()
+  return text
+end
+
+local function write(filename, text)
+  local file = assert(io.open(filename, "wb"))
+  file:write(text)
+  file:close()
+end
+
+local function plain(node)
+  return node and node:get_text():gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "") or ""
+end
+
+local function export_article(filename, parameters)
+  local dom = domobj.parse(read(filename))
+  local title = plain(dom:query_selector(".titleHead")[1])
+  local author = plain(dom:query_selector(".author")[1])
+  assert(title ~= "", "The document needs a visible \\title and \\maketitle")
+  write(filename .. ".metadata.json", utilities.json.tostring({title=title, author=author}))
+
+  -- The host website supplies the page title and navigation.
+  for _, node in ipairs(dom:query_selector(".maketitle")) do node:remove_node() end
+  for level = 3, 6 do
+    for _, node in ipairs(dom:query_selector("h" .. level)) do node._name = "h" .. (level - 1) end
+  end
+  for _, outer in ipairs(dom:query_selector("figure.figure")) do
+    local columns = outer:query_selector(".minipage")
+    if #columns > 0 then
+      outer._name = "div"
+      outer:set_attribute("class", "article-images")
+      for _, column in ipairs(columns) do column._name = "figure" end
+    end
+  end
+  -- Keep equation link targets in HTML when MathJax replaces the MathML tree.
+  for _, math in ipairs(dom:query_selector("math")) do
+    for _, label in ipairs(math:query_selector(".label")) do
+      local id = label:get_attribute("id")
+      if id then
+        math:insert_before_begin(dom:create_element("span", {id=id}):serialize())
+        label:set_attribute("id", nil)
+      end
+    end
+  end
+
+  local canonical = dom:serialize()
+  for _, variant in ipairs({"preview", "content"}) do
+    local copy = domobj.parse(canonical)
+    local prefix = variant == "preview" and os.getenv("ARTICLE_PREVIEW_ASSETS") or os.getenv("ARTICLE_CONTENT_ASSETS")
+    for _, node in ipairs(copy:query_selector("img, mglyph, a")) do
+      local attribute = node:get_element_name() == "a" and "href" or "src"
+      local source = node:get_attribute(attribute)
+      if source and not source:match("^%a[%w+.-]*:") and not source:match("^[/#]") then
+        node:set_attribute(attribute, assert(prefix) .. "/" .. source:gsub("^%./", ""))
+      end
+    end
+    -- staticsite emits a YAML header followed by the body fragment.
+    write(filename .. "." .. variant, staticsite(copy:serialize(), parameters))
+  end
+end
+
+-- Register the exporter at the end, after make4ht's standard DOM/MathML fixes.
+local installed = false
+Make:match(".*", function()
+  if not installed then
+    Make:match("html$", export_article)
+    installed = true
+  end
+end)

@@ -1,0 +1,25 @@
+{
+  "editor.wordWrap": "on",
+  "[markdown]": { "editor.wordWrap": "on" },
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.autoBuild.cleanAndRetry.enabled": false,
+  "latex-workshop.latex.build.enableMagicComments": false,
+  "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/build/pdf/%RELATIVE_DIR%",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.latex.recipes": [
+    { "name": "PDF only", "tools": ["article-pdf"] },
+    { "name": "HTML + PDF", "tools": ["article-both"] },
+    { "name": "HTML preview + website export", "tools": ["article-html"] }
+  ],
+  "latex-workshop.latex.tools": [
+    { "name": "article-html", "command": "python", "args": ["%WORKSPACE_FOLDER%/tooling/articles/build.py", "%DOC%", "--format", "html"], "cwd": "%WORKSPACE_FOLDER%" },
+    { "name": "article-pdf", "command": "python", "args": ["%WORKSPACE_FOLDER%/tooling/articles/build.py", "%DOC%", "--format", "pdf"], "cwd": "%WORKSPACE_FOLDER%" },
+    { "name": "article-both", "command": "python", "args": ["%WORKSPACE_FOLDER%/tooling/articles/build.py", "%DOC%", "--format", "both"], "cwd": "%WORKSPACE_FOLDER%" }
+  ],
+  "files.associations": { "html.cfg": "latex", "*.mk4": "lua" },
+  "livePreview.portNumber": 3307,
+  "livePreview.defaultPreviewPath": "/build/html/index.html",
+  "livePreview.autoRefreshPreview": "On Changes to Saved Files",
+  "files.exclude": { "build/work": true, "build/texmf-*": true, "build/font-cache": true }
+}

@@ -1,0 +1,79 @@
+name: Build and publish articles
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Serialize publications so an older build cannot overwrite a newer latest release.
+concurrency:
+  group: article-publication-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: actions/cache@v6.1.0
+        with:
+          path: ${{ runner.temp }}/article-texlive
+          key: windows-2025-article-texlive-${{ hashFiles('tooling/articles/setup-texlive.ps1') }}
+      - name: Install TeX Live and check PDF fonts
+        shell: pwsh
+        run: ./tooling/articles/setup-texlive.ps1
+      - name: Build all translations
+        run: python tooling/articles/build.py --format both
+      - name: Check publisher and compiled articles
+        run: python -m unittest discover -s tooling/articles/tests -v
+      - name: Check template synchronization
+        run: python -m unittest discover -s tooling/template/tests -v
+      - name: Package a complete release
+        shell: pwsh
+        env:
+          ARTICLE_RELEASE_TAG: articles-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        run: python tooling/articles/release.py pack --tag "$env:ARTICLE_RELEASE_TAG"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: article-release
+          path: build/release/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch && github.event.repository.is_template != true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: article-release
+          path: build/release/
+      - name: Publish only after every release asset is uploaded
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tooling/articles/release.py publish
+      - name: Notify the website (optional)
+        continue-on-error: true
+        env:
+          ARTICLES_SITE_URL: ${{ vars.ARTICLES_SITE_URL }}
+          ARTICLES_WEBHOOK_SECRET: ${{ secrets.ARTICLES_WEBHOOK_SECRET }}
+        run: python tooling/articles/release.py notify

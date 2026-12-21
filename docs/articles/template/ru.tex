@@ -1,0 +1,100 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[ru]{article-style}
+\newcommand{\ExampleRatio}{\frac{x\sb{2}}{x\sb{1}+x\sb{2}}}
+
+\begin{document}
+\title{Статья о проекте: полный пример}
+\author{Глеб Иванов}
+\date{}
+\renewcommand{\figurename}{Рисунок}
+\maketitle
+
+\section{Обзор проекта}
+
+Замените этот пример рассказом о своём проекте: задачей, устройством и результатом. Это обычный документ LaTeX. Один исходник превращается в PDF для локального предпросмотра и в структурированную HTML-статью для сайта. Русская и английская версии редактируются независимо.
+
+В тексте можно выделять \textbf{важные детали}, использовать \textit{курсив}, писать имена файлов вроде \texttt{main.c} и добавлять \href{https://www.latex-project.org/}{ссылки на внешние материалы}. Разделы и подразделы помогают организовать статью.
+
+\subsection{Краткий план}
+
+\begin{itemize}
+    \item Объяснить назначение проекта и требования.
+    \item Показать устройство, реализацию и полезные иллюстрации.
+    \item Описать измерения, ограничения и возможные улучшения.
+\end{itemize}
+
+\begin{enumerate}
+    \item Представить исходную идею.
+    \item Объяснить основные решения и проверки.
+    \item Подвести итог работы.
+\end{enumerate}
+
+\section{Изображения и подписи}
+
+На рисунках~\ref{fig:diagram} и~\ref{fig:measurement} используются два отдельных файла. Стандартное окружение \texttt{minipage} размещает их рядом в PDF, а HTML подстраивает расположение под ширину окна. Текст остаётся чёрным на белом фоне, изображения сохраняют исходные цвета.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/diagram.png}
+    \caption{Пример последовательности обработки.}
+    \label{fig:diagram}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/measurement.png}
+    \caption{Условные данные, а не результаты эксперимента.}
+    \label{fig:measurement}
+\end{minipage}
+\end{figure}
+
+\section{Таблица}
+
+В таблице~\ref{tab:example} приведено небольшое сравнение. Замените условные значения параметрами или результатами своего проекта.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrr}
+\hline
+Параметр & Цель & Пример результата \\
+\hline
+Частота обновления (Гц) & 100 & 102 \\
+Задержка (мс) & 10 & 8 \\
+Мощность (мВт) & 50 & 42 \\
+\hline
+\end{tabular}
+\caption{Условные параметры проекта.}
+\label{tab:example}
+\end{table}
+
+\section{Формулы и ссылки}
+
+Формулы могут находиться прямо в предложении, например $f(x)=x^2$ или $\Delta t=1/f_s$. Отдельно стоящую формулу можно пронумеровать, снабдить меткой и упомянуть в тексте:
+
+\begin{equation}
+    y = k\,\ExampleRatio.
+    \label{eq:ratio}
+\end{equation}
+
+В формуле~\eqref{eq:ratio} используется команда \texttt{\textbackslash ExampleRatio}, определённая в преамбуле. LaTeX раскрывает макрос и обрабатывает ссылку до экспорта HTML. Второй пример показывает сумму, индексы и квадратный корень:
+
+\begin{equation}
+    x_{\mathrm{rms}} = \sqrt{\frac{1}{N}\sum_{n=0}^{N-1}x_n^2}.
+    \label{eq:rms}
+\end{equation}
+
+Одна и та же формула~\eqref{eq:rms} отображается в PDF и экспортируется в MathML, который на сайте обрабатывается локальным MathJax.
+
+\section{Команды и дальнейшая работа}
+
+Для команды или небольшого фрагмента кода можно использовать блок дословного текста:
+
+\begin{verbatim}
+python tooling/articles/build.py --format both
+\end{verbatim}
+
+Переименуйте папку статьи, замените текст и изображения, затем обновите \texttt{article.json}. Для обычного проекта достаточно одной статьи. Если позже понадобится ещё одна, скопируйте папку внутри \texttt{docs/articles/}: команда сборки автоматически найдёт все статьи.
+
+\end{document}

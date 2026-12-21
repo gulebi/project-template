@@ -1,0 +1,14 @@
+{
+  "cover": "images/diagram.png",
+  "tags": ["Engineering", "Template"],
+  "translations": {
+    "en": {
+      "description": "A generic project article demonstrating images, tables, lists, equations and references.",
+      "draft": false
+    },
+    "ru": {
+      "description": "Универсальная статья о проекте с изображениями, таблицей, списками, формулами и ссылками.",
+      "draft": false
+    }
+  }
+}

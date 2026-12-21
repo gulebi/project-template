@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "files": [
+    ".template/manifest.json",
+    ".editorconfig",
+    ".gitattributes",
+    ".vscode/settings.json",
+    ".vscode/tasks.json",
+    ".vscode/extensions.json"
+  ],
+  "trees": ["tooling/", ".github/workflows/"],
+  "blocks": [
+    {"path": "README.md", "start": "<!-- template:guide:start -->", "end": "<!-- template:guide:end -->"},
+    {"path": ".gitignore", "start": "# >>> engineering-project-template", "end": "# <<< engineering-project-template"}
+  ]
+}

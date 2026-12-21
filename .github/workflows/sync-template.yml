@@ -1,0 +1,64 @@
+name: Sync from template
+
+on:
+  workflow_dispatch:
+    inputs:
+      template:
+        description: 'Template owner/repository (blank: detect automatically)'
+        type: string
+        required: false
+      ref:
+        description: 'Template branch, tag or commit (blank: use project setting)'
+        type: string
+        required: false
+      delivery:
+        description: How to deliver the update
+        type: choice
+        options: [pull-request, plan, commit]
+        default: pull-request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-template-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Test synchronization before using credentials
+        run: python -m unittest discover -s tooling/template/tests -v
+      - name: Synchronize shared tools and settings
+        env:
+          TEMPLATE_SYNC_TOKEN: ${{ secrets.TEMPLATE_SYNC_TOKEN }}
+          TARGET_REPOSITORY: ${{ github.repository }}
+          SOURCE_REPOSITORY: ${{ inputs.template }}
+          SOURCE_REF: ${{ inputs.ref }}
+          DELIVERY: ${{ inputs.delivery }}
+        run: |
+          python - <<'PY'
+          import os, subprocess, sys
+          command = [sys.executable, 'tooling/template/sync.py', 'github',
+                     '--repository', os.environ['TARGET_REPOSITORY'],
+                     '--delivery', os.environ['DELIVERY']]
+          for env, flag in [('SOURCE_REPOSITORY', '--template'), ('SOURCE_REF', '--ref')]:
+              if os.environ.get(env):
+                  command.extend([flag, os.environ[env]])
+          raise SystemExit(subprocess.call(command))
+          PY
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: template-sync-report
+          path: build/template-sync/report.json
+          if-no-files-found: ignore
+

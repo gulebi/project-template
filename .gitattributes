@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.avif binary
+*.glb binary
+*.blend binary
+*.sldprt binary
+*.sldasm binary
+*.3mf binary
+*.zip binary
+*.bin binary
+*.hex text eol=lf
+

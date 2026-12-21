@@ -1,0 +1,100 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[en]{article-style}
+\newcommand{\ExampleRatio}{\frac{x\sb{2}}{x\sb{1}+x\sb{2}}}
+
+\begin{document}
+\title{Project article: a complete example}
+\author{Gleb Ivanov}
+\date{}
+\renewcommand{\figurename}{Figure}
+\maketitle
+
+\section{Project overview}
+
+Replace this example with the story of your project: the problem, the design and the result. This is an ordinary LaTeX document. The same source produces a PDF for local preview and a structured HTML article for the website. Edit the English and Russian versions independently.
+
+Text can include \textbf{important details}, \textit{emphasis}, inline code such as \texttt{main.c}, and \href{https://www.latex-project.org/}{links to external resources}. Use sections and subsections to give the article a clear structure.
+
+\subsection{A short checklist}
+
+\begin{itemize}
+    \item Explain the project's purpose and requirements.
+    \item Show the design, implementation and useful illustrations.
+    \item Present measurements, limitations and possible improvements.
+\end{itemize}
+
+\begin{enumerate}
+    \item Describe the initial idea.
+    \item Explain the main decisions and tests.
+    \item Summarize the final result.
+\end{enumerate}
+
+\section{Images and captions}
+
+Figures~\ref{fig:diagram} and~\ref{fig:measurement} use two separate image files. The standard \texttt{minipage} environment places them side by side in the PDF; the HTML layout adapts to the window width. The text remains black on white, while images keep their original colors.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/diagram.png}
+    \caption{An example processing chain.}
+    \label{fig:diagram}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/measurement.png}
+    \caption{Illustrative data, not experimental measurements.}
+    \label{fig:measurement}
+\end{minipage}
+\end{figure}
+
+\section{A table}
+
+Table~\ref{tab:example} shows a small comparison. Replace the illustrative values with the parameters or results relevant to your project.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrr}
+\hline
+Parameter & Target & Example result \\
+\hline
+Update rate (Hz) & 100 & 102 \\
+Delay (ms) & 10 & 8 \\
+Power (mW) & 50 & 42 \\
+\hline
+\end{tabular}
+\caption{Illustrative project parameters.}
+\label{tab:example}
+\end{table}
+
+\section{Mathematics and references}
+
+Inline mathematics fits inside a sentence, for example $f(x)=x^2$ or $\Delta t=1/f_s$. Displayed equations can have numbers, labels and references:
+
+\begin{equation}
+    y = k\,\ExampleRatio.
+    \label{eq:ratio}
+\end{equation}
+
+Equation~\eqref{eq:ratio} uses the custom command \texttt{\textbackslash ExampleRatio} defined in the preamble. LaTeX expands the macro and resolves the reference before HTML is exported. A second expression demonstrates a sum, subscripts and a square root:
+
+\begin{equation}
+    x_{\mathrm{rms}} = \sqrt{\frac{1}{N}\sum_{n=0}^{N-1}x_n^2}.
+    \label{eq:rms}
+\end{equation}
+
+The same equation~\eqref{eq:rms} is typeset in the PDF and exported as MathML for the website's local MathJax renderer.
+
+\section{Commands and next steps}
+
+A verbatim block is useful for a command or a short code example:
+
+\begin{verbatim}
+python tooling/articles/build.py --format both
+\end{verbatim}
+
+Rename this article folder to your project's slug, replace the text and images, and update \texttt{article.json}. Keep one article for a typical project. To add another later, copy the folder under \texttt{docs/articles/}; the same build command discovers all article folders automatically.
+
+\end{document}

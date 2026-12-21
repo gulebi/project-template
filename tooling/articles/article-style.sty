@@ -1,0 +1,25 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{article-style}[2026/12/20 Shared bilingual article style]
+\DeclareOption{ru}{\PassOptionsToPackage{english,main=russian}{babel}}
+\DeclareOption{en}{\PassOptionsToPackage{russian,main=english}{babel}}
+\ProcessOptions\relax
+\RequirePackage{iftex}
+\ifPDFTeX
+  % HTML uses TeX4ht's text mappings; the browser chooses Tahoma through CSS.
+  \RequirePackage[T2A,T1]{fontenc}
+  \RequirePackage[utf8]{inputenc}
+\else
+\RequirePackage{fontspec}
+\setmainfont{Tahoma}[
+  BoldFont={Tahoma Bold},
+  ItalicFont={Tahoma}, ItalicFeatures={FakeSlant=0.2},
+  BoldItalicFont={Tahoma Bold}, BoldItalicFeatures={FakeSlant=0.2}
+]
+\setmonofont{Consolas}
+\fi
+\RequirePackage{babel}
+\RequirePackage[margin=20mm]{geometry}
+\RequirePackage{graphicx}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage[hidelinks]{hyperref}

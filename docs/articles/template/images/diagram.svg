@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600"><rect width="1000" height="600" fill="white"/>
+<text x="500" y="70" text-anchor="middle" dominant-baseline="central" font-family="Tahoma,Arial,sans-serif" font-size="32" font-weight="700" fill="#253244">EXAMPLE PROCESSING CHAIN</text>
+<rect x="70" y="225" width="220" height="130" rx="16" fill="#e2f1ef" stroke="#56677a" stroke-width="3"/>
+<text x="180" y="290" text-anchor="middle" dominant-baseline="central" font-family="Tahoma,Arial,sans-serif" font-size="30" font-weight="700" fill="#253244">Input</text>
+<rect x="390" y="225" width="220" height="130" rx="16" fill="#e4ecfa" stroke="#56677a" stroke-width="3"/>
+<text x="500" y="290" text-anchor="middle" dominant-baseline="central" font-family="Tahoma,Arial,sans-serif" font-size="30" font-weight="700" fill="#253244">Process</text>
+<rect x="710" y="225" width="220" height="130" rx="16" fill="#edf3df" stroke="#56677a" stroke-width="3"/>
+<text x="820" y="290" text-anchor="middle" dominant-baseline="central" font-family="Tahoma,Arial,sans-serif" font-size="30" font-weight="700" fill="#253244">Output</text>
+<polyline points="305,290 370,290" fill="none" stroke="#526174" stroke-width="4"/>
+<polygon points="370,290 355,281 355,299" fill="#526174"/>
+<polyline points="625,290 690,290" fill="none" stroke="#526174" stroke-width="4"/>
+<polygon points="690,290 675,281 675,299" fill="#526174"/>
+<text x="500" y="475" text-anchor="middle" dominant-baseline="central" font-family="Tahoma,Arial,sans-serif" font-size="25" font-weight="400" fill="#253244">Replace this diagram with your own illustration.</text>
+</svg>

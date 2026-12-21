@@ -1,0 +1,36 @@
+# Project-specific ignores go outside the shared block.
+
+# >>> engineering-project-template
+/build/
+__pycache__/
+*.py[cod]
+.env*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# LaTeX intermediates (PDFs/exports are ignored through /build/ only).
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+*.xdv
+*.4ct
+*.4tc
+*.idv
+*.lg
+*.tmp
+
+# Local IDE/EDA caches; native sources and manufacturing files stay tracked.
+*.kicad_prl
+*.kicad_pcb.lck
+*.kicad_sch.lck
+*-backups/
+fp-info-cache
+/.pio/
+/firmware/.pio/
+/.venv/
+**/node_modules/
+# <<< engineering-project-template
