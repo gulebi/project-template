@@ -23,7 +23,11 @@ instopt_adjustpath 0
 tlpdbopt_install_docfiles 0
 tlpdbopt_install_srcfiles 0
 "@ | Set-Content -LiteralPath $taskProfile -Encoding utf8NoBOM
-    & perl (Join-Path $taskInstaller.FullName 'install-tl') -no-gui -no-interaction -profile $taskProfile
+    # The Windows launcher selects TeX Live's bundled Perl and Windows modules.
+    # A bare `perl install-tl` can pick Strawberry Perl without Win32::Shortcut.
+    $taskLauncher = Join-Path $taskInstaller.FullName 'install-tl-windows.bat'
+    if (-not (Test-Path -LiteralPath $taskLauncher)) { throw 'The TeX Live Windows launcher was not found' }
+    & $taskLauncher -no-gui -no-interaction -profile $taskProfile
     if ($LASTEXITCODE -ne 0) { throw 'TeX Live installation failed' }
     $env:PATH = $taskBin + [IO.Path]::PathSeparator + $env:PATH
     & (Join-Path $taskBin 'tlmgr.bat') install collection-langcyrillic collection-xetex make4ht tex4ht luaxml lualibs latexmk geometry hyperref amsmath amsfonts

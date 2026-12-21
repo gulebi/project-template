@@ -59,7 +59,7 @@
       "sha256": "093640bfde516b6f8ebe38a01c55bd01a560371afdddbe02de2796d831d8739d"
     },
     "tooling/articles/setup-texlive.ps1": {
-      "sha256": "0c9ffe47ac8dc4adcb8b86ffd6c07861fe02e66e527fb9169aaefb36bdee44e6"
+      "sha256": "aa2074d62c6304e83e947d05e3fc687beb60068b7b3ac42008c6bb9d13588ac2"
     },
     "tooling/articles/tests/test_build.py": {
       "sha256": "b0dd9f6967f9315537d775521486971bdd8d3a0b5ca3e7e70b98873224f3c47f"
