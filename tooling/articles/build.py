@@ -94,7 +94,9 @@ def workdir(root, record):
 
 
 def pdfdir(root, record):
-    return root / "build/pdf" / record["source"].parent.relative_to(root)
+    # Discovery resolves source paths; roots may still contain Windows 8.3 aliases.
+    root = Path(root).resolve()
+    return root / "build/pdf" / record["source"].parent.resolve().relative_to(root)
 
 
 def run(root, record, command, log):
@@ -142,7 +144,7 @@ def compile_html(root, record):
             else:
                 path.write_bytes(content)
         raise
-    print(f"HTML: {record['source'].relative_to(root)}", flush=True)
+    print(f"HTML: {record['source'].resolve().relative_to(root.resolve())}", flush=True)
 
 
 def compile_pdf(root, record):
@@ -151,7 +153,7 @@ def compile_pdf(root, record):
     run(root, record, ["latexmk", "-xelatex", "-interaction=nonstopmode", "-halt-on-error",
         "-file-line-error", "-synctex=1", "-outdir=" + directory.as_posix(), record["source"].as_posix()],
         workdir(root, record) / "pdf-build.log")
-    print(f"PDF:  {record['source'].relative_to(root)}", flush=True)
+    print(f"PDF:  {record['source'].resolve().relative_to(root.resolve())}", flush=True)
 
 
 def fragment(filename):
@@ -197,6 +199,7 @@ def document(root, filename, title, language, body, has_math=False):
 
 
 def publish(root, records):
+    root = Path(root).resolve()
     build = root / "build"
     preview_root, content_root = build / "html", build / "content"
     outputs, available, groups = {}, [], {}

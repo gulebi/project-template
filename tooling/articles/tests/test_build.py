@@ -122,6 +122,44 @@ class Publisher(unittest.TestCase):
             (work / ("en.html." + variant)).write_text("---\ntitle: Example\n---\n<p>Example</p>", encoding="utf-8")
         (work / "en.html.metadata.json").write_text(json.dumps({"title": "Example", "author": "Author"}), encoding="utf-8")
 
+    def windows_short_root(self):
+        if sys.platform != "win32":
+            self.skipTest("Windows 8.3 aliases are only available on Windows")
+        import ctypes
+        get_short_path = ctypes.windll.kernel32.GetShortPathNameW
+        get_short_path.argtypes = [ctypes.c_wchar_p, ctypes.c_wchar_p, ctypes.c_uint32]
+        get_short_path.restype = ctypes.c_uint32
+        size = get_short_path(str(self.root), None, 0)
+        if not size:
+            self.skipTest("Windows did not provide a short path for this volume")
+        buffer = ctypes.create_unicode_buffer(size)
+        if not get_short_path(str(self.root), buffer, size):
+            self.fail("Could not read the Windows short path")
+        short_root = Path(buffer.value)
+        if short_root == self.root.resolve():
+            self.skipTest("8.3 aliases are not enabled for the temporary directory")
+        self.assertEqual(short_root.resolve(), self.root.resolve())
+        return short_root
+
+    def test_pdf_directory_accepts_windows_short_root(self):
+        short_root = self.windows_short_root()
+        self.assertEqual(build.pdfdir(short_root, self.records[0]),
+                         self.root.resolve() / "build/pdf/docs/articles/example")
+
+    def test_publisher_uses_normal_relative_links_with_windows_short_root(self):
+        short_root = self.windows_short_root()
+        pdf = self.root / "build/pdf/docs/articles/example/en.pdf"
+        pdf.parent.mkdir(parents=True)
+        pdf.write_bytes(b"sample PDF")
+        self.assertEqual(build.publish(short_root, self.records), (1, 1))
+        page = self.root / "build/html/articles/example/en.html"
+        links = Links(page.read_text(encoding="utf-8")).references
+        self.assertIn("../../../pdf/docs/articles/example/en.pdf", links)
+        self.assertIn("../../article.css", links)
+        self.assertIn("../../index.html", links)
+        self.assertEqual(build.publish(short_root, self.records), (1, 1))
+        self.assertTrue(page.exists(), "A repeat publication must retain its current outputs")
+
     def test_no_broken_pdf_link_and_stale_pages_are_removed(self):
         build.publish(self.root, self.records)
         page = self.root / "build/html/articles/example/en.html"

@@ -47,7 +47,7 @@
       "sha256": "ebad40d5a992d213cad352e24dc91b8017b0916c3c54a12ab3834c6294d34d5a"
     },
     "tooling/articles/build.py": {
-      "sha256": "c1c71ebfe077f27c3f42bc2882d721fff5de923f04c2572db41c7d13afc1ef9c"
+      "sha256": "58ca6db594bf32101c7596622376eafce797c299f0d4be778443ea31d9621b54"
     },
     "tooling/articles/html.cfg": {
       "sha256": "5fe59591d4a5ce102a96058d26eb0cfb6eed387aa5458ad44dfc39a82471e14f"
@@ -62,7 +62,7 @@
       "sha256": "aa2074d62c6304e83e947d05e3fc687beb60068b7b3ac42008c6bb9d13588ac2"
     },
     "tooling/articles/tests/test_build.py": {
-      "sha256": "b0dd9f6967f9315537d775521486971bdd8d3a0b5ca3e7e70b98873224f3c47f"
+      "sha256": "1c07307a9743e02110185d740396bc1c570f7fef338a38023b17dfa0a707e4ac"
     },
     "tooling/articles/tests/test_release.py": {
       "sha256": "267a6f9a1da6276d2d288297ffa6b80929179e22542a42dc7421938cd5610f78"
