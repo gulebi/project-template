@@ -26,6 +26,7 @@ FIXED = {MANIFEST, ".editorconfig", ".gitattributes", ".vscode/settings.json",
          ".vscode/tasks.json", ".vscode/extensions.json"}
 BLOCKS = {
     "README.md": ("<!-- template:guide:start -->", "<!-- template:guide:end -->"),
+    "README_RU.md": ("<!-- template:guide:start -->", "<!-- template:guide:end -->"),
     ".gitignore": ("# >>> engineering-project-template", "# <<< engineering-project-template"),
 }
 

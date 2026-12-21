@@ -21,7 +21,7 @@
       "start": "# >>> engineering-project-template"
     },
     ".template/manifest.json": {
-      "sha256": "28ddbde3bc08e49ae5becdb4abdcdd60a4d890827469b6433a406b2ab5849013"
+      "sha256": "60ceb617e534abe0b68a0afd0dce070fa127f15cef6420ee7fa17bc1269c8b4b"
     },
     ".vscode/extensions.json": {
       "sha256": "67dc658934114752b16d07335c9af3a295106732853c7a266ee2a9756490228e"
@@ -34,7 +34,12 @@
     },
     "README.md": {
       "end": "<!-- template:guide:end -->",
-      "sha256": "7134abb06f8ee5f159d70baa9bd9c274686061bfb784eba436ec5b2e6bffc333",
+      "sha256": "58b22edc7e7166e52c0a5320eb970c8d0df86e93a191b20b7e6e73c4ef432624",
+      "start": "<!-- template:guide:start -->"
+    },
+    "README_RU.md": {
+      "end": "<!-- template:guide:end -->",
+      "sha256": "2848c7fbf71257259b81d66b9edcf70d2f5ecd547b735ebc2358df09e24a15df",
       "start": "<!-- template:guide:start -->"
     },
     "tooling/articles/article-style.sty": {
@@ -209,10 +214,10 @@
       "sha256": "9770449680b57e66b5e398086b34e57afdea1dc4a27b6ad9267e21ad3c6ae51a"
     },
     "tooling/template/sync.py": {
-      "sha256": "c273b705a900d159eb433ce9fb7a656a910b081086aaf4609c9415e7735d063a"
+      "sha256": "12583eb96f96cb02655983335379b6c9de4c2fa95adc13d2b698d818a9a5845d"
     },
     "tooling/template/tests/test_sync.py": {
-      "sha256": "9d1c767e0882f60b7ae1f95bcd3a8e19d1b33f12e205a6d253f7d708d710efbc"
+      "sha256": "f13e23645082316ec63247e01be9185c83c35271993adfd337d8216e55ea23b6"
     }
   },
   "repository": null,

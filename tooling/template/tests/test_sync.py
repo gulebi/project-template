@@ -19,8 +19,9 @@ class TemplateMerge(unittest.TestCase):
         self.directory = Path(temp.name)
         self.source, self.target = self.directory / "template", self.directory / "project"
         self.source.mkdir()
-        start, end = sync.BLOCKS["README.md"]
-        self.write(self.source, "README.md", f"Template title\n\n{start}\nShared guide v1\n{end}\n")
+        for name in ("README.md", "README_RU.md"):
+            start, end = sync.BLOCKS[name]
+            self.write(self.source, name, f"Template title\n\n{start}\nShared guide v1\n{end}\n")
         start, end = sync.BLOCKS[".gitignore"]
         self.write(self.source, ".gitignore", f"# Local ignores\n{start}\n/build/\n{end}\n")
         self.write(self.source, "tooling/articles/build.py", "version = 1\n")

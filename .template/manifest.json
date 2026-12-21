@@ -12,6 +12,7 @@
   "trees": ["tooling/", ".github/workflows/"],
   "blocks": [
     {"path": "README.md", "start": "<!-- template:guide:start -->", "end": "<!-- template:guide:end -->"},
+    {"path": "README_RU.md", "start": "<!-- template:guide:start -->", "end": "<!-- template:guide:end -->"},
     {"path": ".gitignore", "start": "# >>> engineering-project-template", "end": "# <<< engineering-project-template"}
   ]
 }
